@@ -97,6 +97,7 @@ body.ih-split{padding:0 0 64px}
   .ih-pane{padding:16px}
 }
 </style>
+<script src="/portal/ih-mail.js"></script>
 </head>
 <body>
 <nav class="ih-topbar" aria-label="IELTS Harper">
@@ -496,7 +497,6 @@ async function sendResults(studentName, studentClass, score, total, percent, det
   emailStatus.style.display = "block";
   emailStatus.textContent = "⏳ Sending results...";
   const formData = new FormData();
-  formData.append("access_key", "8657478a-0a29-474e-af86-8e7b33d4cf56");
   formData.append("subject", "IELTS TFNG Submission");
   formData.append("Student Name", studentName);
   formData.append("Class", studentClass);
@@ -504,7 +504,7 @@ async function sendResults(studentName, studentClass, score, total, percent, det
   formData.append("Submitted At", new Date().toLocaleString());
   formData.append("Answer Details", details);
   try {
-    const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+    const response = await ihMail({ method: "POST", body: formData });
     const result = await response.json();
     if (result.success) {
       emailStatus.className = "email-ok";
